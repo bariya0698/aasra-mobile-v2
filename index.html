@@ -1,0 +1,2269 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AASRA MOBILE V2</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef3f9;
+    color: #172b4d;
+    min-height: 100vh;
+}
+
+.header {
+    background: #102b55;
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.header p {
+    margin-top: 7px;
+    color: #c9dcf7;
+    font-size: 14px;
+}
+
+.container {
+    width: 92%;
+    max-width: 430px;
+    margin: 45px auto;
+}
+
+.login-card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.08);
+}
+
+.login-card h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: #102b55;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd5e0;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 23px;
+    background: #1769d2;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #1054ad;
+}
+
+#loginMessage {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.footer {
+    text-align: center;
+    color: #718096;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* =================================
+   AASRA MOBILE V2 - ADMIN DESIGN
+================================= */
+
+.admin-layout {
+    display: flex;
+    min-height: 650px;
+    background: #f1f5fb;
+    border-radius: 14px;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.sidebar {
+    width: 230px;
+    min-width: 230px;
+    background: #102b55;
+    color: white;
+    padding: 22px 14px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    font-size: 27px;
+    margin: 5px 10px;
+    letter-spacing: 2px;
+}
+
+.sidebar-subtitle {
+    color: #b8d4ff;
+    font-size: 11px;
+    margin: 0 10px 30px;
+    letter-spacing: 2px;
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 13px 12px;
+    margin-bottom: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #e5efff;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.menu-btn:hover,
+.menu-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+.logout-btn {
+    margin-top: auto;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.main-panel {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.topbar {
+    background: white;
+    padding: 18px 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.topbar h2 {
+    color: #102b55;
+    margin: 0 0 6px;
+}
+
+.topbar p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0;
+}
+
+.admin-section > h2 {
+    color: #102b55;
+    margin-bottom: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    border-left: 5px solid #2563eb;
+}
+
+.stat-card p {
+    color: #64748b;
+    margin: 0 0 12px;
+}
+
+.stat-card h2 {
+    color: #102b55;
+    margin: 0;
+    font-size: 25px;
+}
+
+.stat-card.green {
+    border-left-color: #16a34a;
+}
+
+.stat-card.orange {
+    border-left-color: #f59e0b;
+}
+
+.stat-card.purple {
+    border-left-color: #9333ea;
+}
+
+.welcome-card {
+    background: white;
+    padding: 22px;
+    margin-top: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.welcome-card h3 {
+    color: #102b55;
+    margin-top: 0;
+}
+
+.welcome-card p {
+    color: #64748b;
+}
+
+@media (max-width: 650px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+    }
+
+    .sidebar-subtitle {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .logout-btn {
+        margin-top: 12px;
+    }
+
+    .main-panel {
+        padding: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+</head>
+
+<body>
+
+<header class="header">
+    <h1>AASRA MOBILE</h1>
+    <p>SHOP MANAGEMENT SYSTEM V2</p>
+</header>
+
+<div class="container">
+
+    <div class="login-card">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to your Shop Account
+        </p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+
+<script>
+function showSection(sectionId, button) {
+    document.querySelectorAll(".admin-section").forEach(function(section) {
+        section.style.display = "none";
+    });
+
+    document.getElementById(sectionId).style.display = "block";
+
+    document.querySelectorAll(".menu-btn").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+</script>
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+    </div>
+<!-- AASRA MOBILE V2 - MODERN BLUE DASHBOARD -->
+
+<div id="dashboard" class="admin-layout" style="display:none;">
+
+    <aside class="sidebar">
+        <h2>AASRA</h2>
+        <p class="sidebar-subtitle">MOBILE STORE</p>
+
+        <button class="menu-btn active" onclick="showSection('overview', this)">🏠 Dashboard</button>
+        <button class="menu-btn" onclick="showSection('sales', this)">📱 Mobile Sales</button>
+        <button class="menu-btn" onclick="showSection('repairs', this)">🔧 Repairing</button>
+        <button class="menu-btn" onclick="showSection('products', this)">📦 Products</button>
+        <button class="menu-btn" onclick="showSection('khata', this)">📒 Customer Khata</button>
+        <button class="menu-btn" onclick="showSection('reports', this)">📊 Reports</button>
+
+        <button class="logout-btn" onclick="auth.signOut().then(()=>location.reload())">Logout</button>
+    </aside>
+
+    <main class="main-panel">
+
+        <div class="topbar">
+            <div>
+                <h2>Shop Dashboard</h2>
+                <p>AASRA MOBILE MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+
+        <section id="overview" class="admin-section">
+            <h2>Dashboard Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <p>Mobile Sales</p>
+                    <h2 id="totalSales">₹0</h2>
+                </div>
+
+                <div class="stat-card green">
+                    <p>Pending Payments</p>
+                    <h2 id="totalPending">₹0</h2>
+                </div>
+
+                <div class="stat-card orange">
+                    <p>Total Repairs</p>
+                    <h2 id="totalRepairs">0</h2>
+                </div>
+
+                <div class="stat-card purple">
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+                <div class="stat-card green">
+    <p>💵 Amount Received</p>
+    <h2 id="dashboardCollected">₹0</h2>
+</div>
+
+<div class="stat-card blue">
+    <p>📦 Available Stock</p>
+    <h2 id="dashboardStock">0</h2>
+</div>
+
+<div class="stat-card orange">
+    <p>💸 Shop Expenses</p>
+    <h2 id="dashboardExpenses">₹0</h2>
+</div>
+            </div>
+
+            <div class="welcome-card">
+                <div class="welcome-card">
+    <h3>📅 Today's Daily Summary</h3>
+
+    <p>📱 आज की Mobile Sales:
+        <strong id="todaySales">₹0</strong>
+    </p>
+
+    <p>💵 आज जमा रकम:
+        <strong id="todayCollected">₹0</strong>
+    </p>
+
+    <p>💸 आज का दुकान खर्च:
+        <strong id="todayExpenses">₹0</strong>
+    </p>
+</div>
+                <h3>Welcome to AASRA MOBILE!</h3>
+                <p>Your Shop Management System is ready.</p>
+            </div>
+        </section>
+<section id="sales" class="admin-section" style="display:none;">
+    <h2>📱 Mobile Sales Management</h2>
+
+    <div class="welcome-card">
+        <h3>➕ नई Mobile Sale दर्ज करें</h3>
+
+        <form id="mobileSaleForm">
+            <label>Customer Name</label>
+            <input type="text" id="saleCustomer" placeholder="ग्राहक का नाम" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="salePhone" placeholder="मोबाइल नंबर" required>
+
+            <label>Village</label>
+            <input type="text" id="saleVillage" placeholder="गाँव का नाम">
+
+            <label>Mobile Model</label>
+            <input type="text" id="saleModel" placeholder="जैसे Vivo Y29" required>
+
+            <label>IMEI Number</label>
+            <input type="text" id="saleImei" placeholder="IMEI नंबर">
+
+            <label>Mobile Price (₹)</label>
+            <input type="number" id="salePrice" min="1" placeholder="कुल कीमत" required>
+
+            <label>Paid Amount (₹)</label>
+            <input type="number" id="salePaid" min="0" placeholder="जमा राशि" value="0" required>
+
+            <label>Payment Method</label>
+            <select id="saleMethod" required>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="Finance">Finance</option>
+            </select>
+
+            <label>Sale Date</label>
+            <input type="date" id="saleDate" required>
+
+            <button type="submit" class="login-btn">💾 Save Mobile Sale</button>
+        </form>
+
+        <p id="saleMessage"></p>
+    </div>
+
+    <div class="welcome-card">
+        <h3>📋 Mobile Sales Records</h3>
+        <p id="salesTotalCount">Total Sales: 0</p>
+        <div id="salesRecords" style="overflow-x:auto; margin-top:15px;">
+            अभी कोई बिक्री दर्ज नहीं हुई है।
+        </div>
+    </div>
+</section>
+
+<section id="repairs" class="admin-section" style="display:none;">
+    <h2>🔧 Mobile Repairing Management</h2>
+
+    <div class="welcome-card">
+        <h3>➕ नई Repairing दर्ज करें</h3>
+
+        <form id="repairForm">
+
+            <label>Customer Name</label>
+            <input type="text" id="repairCustomer" placeholder="ग्राहक का नाम" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="repairPhone" placeholder="मोबाइल नंबर" required>
+
+            <label>Village</label>
+            <input type="text" id="repairVillage" placeholder="गाँव का नाम">
+
+            <label>Mobile Model</label>
+            <input type="text" id="repairModel" placeholder="जैसे Vivo Y29" required>
+
+            <label>Mobile Problem</label>
+            <textarea id="repairProblem" placeholder="मोबाइल में क्या खराबी है?" required></textarea>
+
+            <label>Mobile जमा करने की तारीख</label>
+            <input type="date" id="repairDate" required>
+
+            <label>Total Repairing Charges (₹)</label>
+            <input type="number" id="repairCharges" min="1" placeholder="कुल चार्ज" required>
+
+            <label>Advance Payment (₹)</label>
+            <input type="number" id="repairAdvance" min="0" value="0" required>
+
+            <button type="submit" class="login-btn">
+                💾 Save Repairing
+            </button>
+
+        </form>
+
+        <p id="repairMessage"></p>
+    </div>
+
+    <div class="welcome-card">
+        <h3>📋 Repairing Records</h3>
+        <p id="repairTotalCount">Total Repairs: 0</p>
+        <div id="repairRecords" style="overflow-x:auto; margin-top:15px;">
+            अभी कोई Repairing दर्ज नहीं हुई है।
+        </div>
+    </div>
+
+    <div class="welcome-card">
+        <h3>💵 ग्राहक से बाकी पैसे जमा करें</h3>
+
+        <form id="repairPaymentForm">
+
+            <label>Repairing Record चुनें</label>
+            <select id="repairPaymentCustomer" required>
+                <option value="">ग्राहक चुनें</option>
+            </select>
+
+            <label>जमा राशि (₹)</label>
+            <input type="number" id="repairPaymentAmount" min="1" required>
+
+            <button type="submit" class="login-btn">
+                💰 Payment जमा करें
+            </button>
+
+        </form>
+
+        <p id="repairPaymentMessage"></p>
+    </div>
+</section>
+
+<section id="products" class="admin-section" style="display:none;">
+
+    <h2>📦 Products Management</h2>
+
+    <div class="welcome-card">
+        <h3>➕ नया सामान Add करें</h3>
+
+        <form id="productForm">
+
+            <label>Product Name</label>
+            <input type="text" id="productName" placeholder="जैसे Mobile Cover" required>
+
+            <label>Category</label>
+            <select id="productCategory" required>
+                <option value="Mobile Cover">Mobile Cover</option>
+                <option value="Tempered Glass">Tempered Glass</option>
+                <option value="Charger">Charger</option>
+                <option value="Earphones">Earphones</option>
+                <option value="Data Cable">Data Cable</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Purchase Price (₹) - एक पीस की खरीद कीमत</label>
+            <input type="number" id="productPurchase" min="0" placeholder="खरीद कीमत" required>
+
+            <label>Selling Price (₹) - एक पीस की बिक्री कीमत</label>
+            <input type="number" id="productSelling" min="0" placeholder="बिक्री कीमत" required>
+
+            <label>Quantity - कितने पीस खरीदे</label>
+            <input type="number" id="productQuantity" min="1" placeholder="कुल पीस" required>
+
+            <button type="submit" class="login-btn">
+                💾 Save Product
+            </button>
+
+        </form>
+
+        <p id="productMessage"></p>
+    </div>
+
+    <div class="welcome-card">
+        <h3>📋 Products Stock Records</h3>
+
+        <p id="productTotalCount">Total Products: 0</p>
+
+        <div id="productRecords" style="overflow-x:auto; margin-top:15px;">
+            अभी कोई Product Add नहीं हुआ है।
+        </div>
+    </div>
+
+    <div class="welcome-card">
+        <h3>🛒 सामान बेचें</h3>
+
+        <form id="productSaleForm">
+
+            <label>Product चुनें</label>
+            <select id="sellProductId" required>
+                <option value="">Product चुनें</option>
+            </select>
+
+            <label>कितने पीस बेचने हैं?</label>
+            <input type="number" id="sellProductQuantity" min="1" required>
+
+            <button type="submit" class="login-btn">
+                💰 Sell Product
+            </button>
+
+        </form>
+
+        <p id="productSaleMessage"></p>
+    </div>
+
+    <div class="welcome-card">
+        <h3>📊 Stock Summary</h3>
+        <p id="productTotalStock">Total Stock: 0</p>
+        <p id="productStockValue">Purchase Stock Value: ₹0</p>
+        <p id="productPotentialProfit">Potential Profit: ₹0</p>
+        <div class="welcome-card" style="margin-top:15px;">
+    <h3>⚠️ Low Stock Alert</h3>
+    <div id="lowStockAlerts">
+        कम स्टॉक वाले प्रोडक्ट यहाँ दिखाई देंगे।
+    </div>
+</div>
+    </div>
+
+</section>
+
+<section id="khata" class="admin-section" style="display:none;">
+
+    <h2>📒 Customer Khata Management</h2>
+
+<!-- CUSTOMER WISE TOTAL KHATA -->
+<div class="welcome-card">
+    <h3>👥 Customer Wise Total Khata</h3>
+
+    <input
+        type="text"
+        id="customerKhataSearch"
+        placeholder="ग्राहक का नाम या मोबाइल नंबर खोजें"
+    >
+
+    <div id="customerWiseKhata">
+        ग्राहक का हिसाब यहाँ दिखाई देगा।
+    </div>
+</div>
+
+    <div class="welcome-card">
+        <h3>➕ नया ग्राहक उधार दर्ज करें</h3>
+
+        <form id="khataForm">
+
+            <label>Customer Name</label>
+            <input type="text" id="khataCustomer" placeholder="ग्राहक का नाम" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="khataPhone" placeholder="मोबाइल नंबर" required>
+
+            <label>Village</label>
+            <input type="text" id="khataVillage" placeholder="गाँव का नाम">
+
+            <label>उधार राशि (₹)</label>
+            <input type="number" id="khataAmount" min="1" placeholder="उधार राशि" required>
+
+            <label>उधार देने की तारीख</label>
+            <input type="date" id="khataDate" required>
+
+            <label>उधार का विवरण</label>
+            <textarea id="khataDetails" placeholder="किस चीज का उधार है?"></textarea>
+
+            <button type="submit" class="login-btn">
+                💾 Save Udhar
+            </button>
+
+        </form>
+
+        <p id="khataMessage"></p>
+    </div>
+
+    <div class="welcome-card">
+        <h3>💰 ग्राहक से पैसे जमा करें</h3>
+
+        <form id="khataPaymentForm">
+
+            <label>ग्राहक चुनें</label>
+            <select id="khataPaymentCustomer" required>
+                <option value="">ग्राहक चुनें</option>
+            </select>
+
+            <label>जमा राशि (₹)</label>
+            <input type="number" id="khataPaymentAmount" min="1" required>
+
+            <button type="submit" class="login-btn">
+                💵 Payment जमा करें
+            </button>
+
+        </form>
+
+        <p id="khataPaymentMessage"></p>
+    </div>
+
+    <div class="welcome-card">
+        <h3>📋 Customer Khata Records</h3>
+
+        <p id="khataTotalCount">Total Customers: 0</p>
+
+        <div id="khataRecords" style="overflow-x:auto; margin-top:15px;">
+            अभी कोई Khata रिकॉर्ड नहीं है।
+        </div>
+    </div>
+
+    <div class="welcome-card">
+        <h3>📊 Total Outstanding Balance</h3>
+        <h2 id="khataTotalPending">₹0</h2>
+    </div>
+
+<div class="welcome-card">
+    <h3>💳 Customer Payment History</h3>
+
+    <input
+        type="text"
+        id="paymentHistorySearch"
+        placeholder="ग्राहक का नाम या मोबाइल नंबर खोजें"
+    >
+
+    <div id="customerPaymentHistory"
+         style="overflow-x:auto; margin-top:15px;">
+        अभी कोई Payment History नहीं है।
+    </div>
+</div>
+
+</section>
+
+<section id="reports" class="admin-section" style="display:none;">
+
+    <h2>💰 Daily Income & Expense Management</h2>
+
+    <div class="welcome-card">
+        <h3>➕ नया दुकान खर्च दर्ज करें</h3>
+
+        <form id="expenseForm">
+
+            <label>खर्च का नाम</label>
+            <input type="text" id="expenseName"
+                   placeholder="जैसे बिजली बिल, किराया" required>
+
+            <label>खर्च की राशि (₹)</label>
+            <input type="number" id="expenseAmount"
+                   min="1" required>
+
+            <label>खर्च की तारीख</label>
+            <input type="date" id="expenseDate" required>
+
+            <label>खर्च की जानकारी</label>
+            <textarea id="expenseDetails"
+                      placeholder="खर्च का विवरण"></textarea>
+
+            <button type="submit" class="login-btn">
+                💾 खर्च Save करें
+            </button>
+
+        </form>
+
+        <p id="expenseMessage"></p>
+    </div>
+
+    <div class="welcome-card">
+        <h3>📋 दुकान के खर्च का रिकॉर्ड</h3>
+        <div id="expenseRecords" style="overflow-x:auto;">
+            अभी कोई खर्च नहीं है।
+        </div>
+    </div>
+
+    <div class="welcome-card">
+        <h3>💸 कुल दुकान खर्च</h3>
+        <h2 id="totalExpenses">₹0</h2>
+    </div>
+
+</section>
+
+    </main>
+</div>
+    <div class="footer">
+        AASRA MOBILE KATTHIWADA
+        <br>
+        © 2026 All Rights Reserved
+    </div>
+
+</div>
+
+<script>
+// =====================================
+// AASRA MOBILE V2 - FIREBASE SETUP
+// =====================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCPzWKq7T1Ull0_O6av-DdklCRfWKTVaIE",
+    authDomain: "aasra-mobile-v2.firebaseapp.com",
+    databaseURL: "https://aasra-mobile-v2-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "aasra-mobile-v2",
+    storageBucket: "aasra-mobile-v2.firebasestorage.app",
+    messagingSenderId: "382590311865",
+    appId: "1:382590311865:web:0bcb32cc672ae3f9126a68",
+    measurementId: "G-YF47L72TH3"
+};
+
+// Firebase Initialize
+firebase.initializeApp(firebaseConfig);
+
+// Firebase Services
+const auth = firebase.auth();
+const database = firebase.database();
+
+// Login System
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("loginMessage");
+
+    message.style.color = "#1769d2";
+    message.innerText = "Logging in...";
+
+    auth.signInWithEmailAndPassword(email, password)
+
+    .then(function(userCredential) {
+
+        message.style.color = "green";
+        message.innerText = "Login Successful!";
+
+        document.querySelector(".login-card").style.display = "none";
+        const footer = document.querySelector(".footer");
+if (footer) footer.style.display = "none";
+
+        document.querySelector(".container").style.maxWidth = "900px";
+
+        document.getElementById("dashboard").style.display = "flex";
+
+    })
+
+    .catch(function(error) {
+
+        message.style.color = "red";
+        message.innerText = "Login Error: " + error.message;
+        console.error("Login Error:", error);
+
+    });
+
+});
+
+// =====================================
+// AASRA MOBILE V2 - MOBILE SALES SYSTEM
+// =====================================
+
+const mobileSaleForm = document.getElementById("mobileSaleForm");
+
+const salesRef = database.ref("mobileSales");
+let todaySalesTotal = 0;
+let todayCollectedTotal = 0;
+
+function updateTodaySales() {
+    const today = new Date().toISOString().slice(0, 10);
+
+    todaySalesTotal = 0;
+    todayCollectedTotal = 0;
+
+    salesRef.once("value").then(function(snapshot) {
+        snapshot.forEach(function(child) {
+            const sale = child.val();
+
+            if (sale.date === today) {
+                todaySalesTotal += Number(sale.price || 0);
+                todayCollectedTotal += Number(sale.paid || 0);
+            }
+        });
+
+        document.getElementById("todaySales").textContent =
+            "₹" + todaySalesTotal;
+
+        document.getElementById("todayCollected").textContent =
+            "₹" + todayCollectedTotal;
+    });
+}
+// Save Mobile Sale
+mobileSaleForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const customer = document.getElementById("saleCustomer").value.trim();
+    const phone = document.getElementById("salePhone").value.trim();
+    const village = document.getElementById("saleVillage").value.trim();
+    const model = document.getElementById("saleModel").value.trim();
+    const imei = document.getElementById("saleImei").value.trim();
+    const price = Number(document.getElementById("salePrice").value);
+    const paid = Number(document.getElementById("salePaid").value);
+    const method = document.getElementById("saleMethod").value;
+    const date = document.getElementById("saleDate").value;
+
+    const saleMessage = document.getElementById("saleMessage");
+
+    if (price <= 0 || paid < 0 || paid > price) {
+        saleMessage.style.color = "red";
+        saleMessage.innerText = "कृपया सही कीमत और जमा राशि डालें।";
+        return;
+    }
+
+    const saleData = {
+        customer: customer,
+        phone: phone,
+        village: village,
+        model: model,
+        imei: imei,
+        price: price,
+        paid: paid,
+        pending: price - paid,
+        method: method,
+        date: date,
+        createdAt: Date.now()
+    };
+
+    saleMessage.style.color = "#1769d2";
+    saleMessage.innerText = "Saving Sale...";
+
+    salesRef.push(saleData)
+
+    .then(function() {
+
+        saleMessage.style.color = "green";
+        saleMessage.innerText = "Mobile Sale Successfully Saved!";
+
+        mobileSaleForm.reset();
+
+    })
+
+    .catch(function(error) {
+
+        saleMessage.style.color = "red";
+        saleMessage.innerText = "Save Error: " + error.message;
+
+        console.error(error);
+
+    });
+
+});
+
+
+// Show Mobile Sales Records
+salesRef.on("value", function(snapshot) {
+
+    const recordsDiv = document.getElementById("salesRecords");
+    const countText = document.getElementById("salesTotalCount");
+
+    recordsDiv.innerHTML = "";
+
+    let totalSales = 0;
+    let totalPending = 0;
+    let totalCount = 0;
+
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+
+    const headings = [
+        "Customer",
+        "Mobile",
+        "Model",
+        "Price",
+        "Paid",
+        "Pending",
+        "Date"
+    ];
+
+    const headerRow = document.createElement("tr");
+
+    headings.forEach(function(heading) {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        th.style.padding = "10px";
+        th.style.background = "#102b55";
+        th.style.color = "white";
+        headerRow.appendChild(th);
+    });
+
+    table.appendChild(headerRow);
+
+    snapshot.forEach(function(child) {
+
+        const sale = child.val();
+
+        totalCount++;
+        totalSales += Number(sale.price || 0);
+        totalPending += Number(sale.pending || 0);
+
+        const row = document.createElement("tr");
+
+        [
+            sale.customer,
+            sale.phone,
+            sale.model,
+            "₹" + sale.price,
+            "₹" + sale.paid,
+            "₹" + sale.pending,
+            sale.date
+        ].forEach(function(value) {
+
+            const td = document.createElement("td");
+            td.textContent = value || "-";
+            td.style.padding = "10px";
+            td.style.borderBottom = "1px solid #ddd";
+            row.appendChild(td);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+    if (totalCount === 0) {
+        recordsDiv.textContent = "अभी कोई बिक्री दर्ज नहीं हुई है।";
+    } else {
+        recordsDiv.appendChild(table);
+    }
+
+    countText.textContent = "Total Sales: " + totalCount;
+document.getElementById("totalSales").textContent =
+    "₹" + totalSales;
+
+const dashboardCollected = document.getElementById("dashboardCollected");
+
+if (dashboardCollected) {
+    dashboardCollected.textContent = "₹" + (totalSales - totalPending);
+}
+    document.getElementById("totalPending").textContent =
+        "₹" + totalPending;
+
+});
+
+// =====================================
+// AASRA MOBILE V2 - REPAIRING SYSTEM
+// =====================================
+
+const repairForm = document.getElementById("repairForm");
+const repairRef = database.ref("mobileRepairs");
+
+// नई Repairing Save करना
+repairForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const customer = document.getElementById("repairCustomer").value.trim();
+    const phone = document.getElementById("repairPhone").value.trim();
+    const village = document.getElementById("repairVillage").value.trim();
+    const model = document.getElementById("repairModel").value.trim();
+    const problem = document.getElementById("repairProblem").value.trim();
+    const date = document.getElementById("repairDate").value;
+    const charges = Number(document.getElementById("repairCharges").value);
+    const advance = Number(document.getElementById("repairAdvance").value);
+    const message = document.getElementById("repairMessage");
+
+    if (charges <= 0 || advance < 0 || advance > charges) {
+        message.style.color = "red";
+        message.innerText = "कृपया सही Charges और Advance डालें।";
+        return;
+    }
+
+    const repairData = {
+        customer: customer,
+        phone: phone,
+        village: village,
+        model: model,
+        problem: problem,
+        date: date,
+        charges: charges,
+        paid: advance,
+        pending: charges - advance,
+        createdAt: Date.now()
+    };
+
+    message.style.color = "#1769d2";
+    message.innerText = "Saving Repairing...";
+
+    repairRef.push(repairData)
+    .then(function() {
+        message.style.color = "green";
+        message.innerText = "Repairing Successfully Saved!";
+        repairForm.reset();
+    })
+    .catch(function(error) {
+        message.style.color = "red";
+        message.innerText = "Save Error: " + error.message;
+    });
+});
+
+
+// Repairing Records दिखाना
+repairRef.on("value", function(snapshot) {
+
+    const recordsDiv = document.getElementById("repairRecords");
+    const countText = document.getElementById("repairTotalCount");
+    const customerSelect = document.getElementById("repairPaymentCustomer");
+
+    recordsDiv.innerHTML = "";
+    customerSelect.innerHTML = '<option value="">ग्राहक चुनें</option>';
+
+    let totalCount = 0;
+
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+
+    const headings = [
+        "Customer", "Mobile", "Village", "Model",
+        "Problem", "Charges", "Paid", "Pending", "Date"
+    ];
+
+    const headerRow = document.createElement("tr");
+
+    headings.forEach(function(heading) {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        th.style.padding = "10px";
+        th.style.background = "#102b55";
+        th.style.color = "white";
+        table.style.overflowX = "auto";
+        headerRow.appendChild(th);
+    });
+
+    table.appendChild(headerRow);
+
+    snapshot.forEach(function(child) {
+
+        const repair = child.val();
+        const repairId = child.key;
+
+        totalCount++;
+
+        const row = document.createElement("tr");
+
+        [
+            repair.customer,
+            repair.phone,
+            repair.village,
+            repair.model,
+            repair.problem,
+            "₹" + repair.charges,
+            "₹" + repair.paid,
+            "₹" + repair.pending,
+            repair.date
+        ].forEach(function(value) {
+            const td = document.createElement("td");
+            td.textContent = value || "-";
+            td.style.padding = "10px";
+            td.style.borderBottom = "1px solid #ddd";
+            row.appendChild(td);
+        });
+
+        table.appendChild(row);
+
+        if (Number(repair.pending) > 0) {
+            const option = document.createElement("option");
+            option.value = repairId;
+            option.textContent =
+                repair.customer + " - " + repair.model +
+                " (बाकी ₹" + repair.pending + ")";
+            customerSelect.appendChild(option);
+        }
+    });
+
+    if (totalCount === 0) {
+        recordsDiv.textContent = "अभी कोई Repairing दर्ज नहीं हुई है।";
+    } else {
+        recordsDiv.appendChild(table);
+    }
+
+    countText.textContent = "Total Repairs: " + totalCount;
+
+    const totalRepairCount = document.getElementById("totalRepairs");
+    if (totalRepairCount) {
+        totalRepairCount.textContent = totalCount;
+    }
+});
+
+
+// ग्राहक से बाकी Payment जमा करना
+const repairPaymentForm = document.getElementById("repairPaymentForm");
+
+repairPaymentForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const repairId = document.getElementById("repairPaymentCustomer").value;
+    const amount = Number(document.getElementById("repairPaymentAmount").value);
+    const message = document.getElementById("repairPaymentMessage");
+
+    if (!repairId || amount <= 0) {
+        message.style.color = "red";
+        message.innerText = "कृपया ग्राहक और सही राशि चुनें।";
+        return;
+    }
+
+    message.style.color = "#1769d2";
+    message.innerText = "Payment जमा हो रही है...";
+
+    repairRef.child(repairId).once("value")
+    .then(function(snapshot) {
+
+        if (!snapshot.exists()) {
+            throw new Error("Repairing Record नहीं मिला।");
+        }
+
+        const repair = snapshot.val();
+        const oldPaid = Number(repair.paid || 0);
+        const charges = Number(repair.charges || 0);
+        const oldPending = charges - oldPaid;
+
+        if (amount > oldPending) {
+            throw new Error("जमा राशि बाकी पैसों से ज्यादा नहीं हो सकती।");
+        }
+
+        const newPaid = oldPaid + amount;
+        const newPending = charges - newPaid;
+
+        return repairRef.child(repairId).update({
+            paid: newPaid,
+            pending: newPending
+        });
+    })
+    .then(function() {
+        message.style.color = "green";
+        message.innerText = "Payment Successfully जमा हो गई!";
+        repairPaymentForm.reset();
+    })
+    .catch(function(error) {
+        message.style.color = "red";
+        message.innerText = "Payment Error: " + error.message;
+    });
+});
+
+// =====================================
+// AASRA MOBILE V2 - PRODUCTS SYSTEM
+// =====================================
+
+const productForm = document.getElementById("productForm");
+const productRef = database.ref("products");
+const productSalesRef = database.ref("productSales");
+
+// नया Product Save करना
+productForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("productName").value.trim();
+    const category = document.getElementById("productCategory").value;
+    const purchase = Number(document.getElementById("productPurchase").value);
+    const selling = Number(document.getElementById("productSelling").value);
+    const quantity = Number(document.getElementById("productQuantity").value);
+    const message = document.getElementById("productMessage");
+
+    if (purchase < 0 || selling < 0 || quantity <= 0) {
+        message.style.color = "red";
+        message.innerText = "कृपया सही कीमत और Quantity डालें।";
+        return;
+    }
+
+    const productData = {
+        name: name,
+        category: category,
+        purchase: purchase,
+        selling: selling,
+        quantity: quantity,
+        createdAt: Date.now()
+    };
+
+    message.style.color = "#1769d2";
+    message.innerText = "Saving Product...";
+
+    productRef.push(productData)
+    .then(function() {
+        message.style.color = "green";
+        message.innerText = "Product Successfully Saved!";
+        productForm.reset();
+    })
+    .catch(function(error) {
+        message.style.color = "red";
+        message.innerText = "Save Error: " + error.message;
+    });
+});
+
+
+// Products Records और Stock दिखाना
+productRef.on("value", function(snapshot) {
+
+    const recordsDiv = document.getElementById("productRecords");
+    const countText = document.getElementById("productTotalCount");
+    const sellSelect = document.getElementById("sellProductId");
+
+    recordsDiv.innerHTML = "";
+    sellSelect.innerHTML = '<option value="">Product चुनें</option>';
+
+    let totalCount = 0;
+    let totalStock = 0;
+    let totalValue = 0;
+    let totalProfit = 0;
+const lowStockAlerts = document.getElementById("lowStockAlerts");
+let lowStockItems = [];
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+
+    const headings = [
+        "Product", "Category", "Purchase",
+        "Selling", "Stock", "Profit / Piece"
+    ];
+
+    const headerRow = document.createElement("tr");
+
+    headings.forEach(function(heading) {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        th.style.padding = "10px";
+        th.style.background = "#102b55";
+        th.style.color = "white";
+        headerRow.appendChild(th);
+    });
+
+    table.appendChild(headerRow);
+
+    snapshot.forEach(function(child) {
+
+        const product = child.val();
+        const productId = child.key;
+
+        const purchase = Number(product.purchase || 0);
+        const selling = Number(product.selling || 0);
+        const quantity = Number(product.quantity || 0);
+
+        totalCount++;
+        totalStock += quantity;
+        totalValue += purchase * quantity;
+        totalProfit += (selling - purchase) * quantity;
+if (quantity <= 5) {
+    lowStockItems.push({
+        name: product.name,
+        quantity: quantity
+    });
+}
+        const row = document.createElement("tr");
+
+        [
+            product.name,
+            product.category,
+            "₹" + purchase,
+            "₹" + selling,
+            quantity,
+            "₹" + (selling - purchase)
+        ].forEach(function(value) {
+            const td = document.createElement("td");
+            td.textContent = value;
+            td.style.padding = "10px";
+            td.style.borderBottom = "1px solid #ddd";
+            row.appendChild(td);
+        });
+
+        table.appendChild(row);
+
+        if (quantity > 0) {
+            const option = document.createElement("option");
+            option.value = productId;
+            option.textContent =
+                product.name + " (Stock: " + quantity + ")";
+            sellSelect.appendChild(option);
+        }
+    });
+
+    if (totalCount === 0) {
+        recordsDiv.textContent = "अभी कोई Product Add नहीं हुआ है।";
+    } else {
+        recordsDiv.appendChild(table);
+    }
+
+    countText.textContent = "Total Products: " + totalCount;
+lowStockAlerts.innerHTML = "";
+
+if (lowStockItems.length === 0) {
+    lowStockAlerts.textContent = "✅ सभी Products का Stock ठीक है।";
+} else {
+    lowStockItems.forEach(function(item) {
+        const p = document.createElement("p");
+        p.style.color = "red";
+        p.textContent = "⚠️ " + item.name +
+            " — केवल " + item.quantity + " बचे हैं!";
+        lowStockAlerts.appendChild(p);
+    });
+}
+    document.getElementById("productTotalStock").textContent =
+        "Total Stock: " + totalStock;
+
+    document.getElementById("productStockValue").textContent =
+        "Purchase Stock Value: ₹" + totalValue;
+
+    document.getElementById("productPotentialProfit").textContent =
+        "Potential Profit: ₹" + totalProfit;
+
+    const dashboardProducts = document.getElementById("totalProducts");
+    if (dashboardProducts) {
+        dashboardProducts.textContent = totalCount;
+    }
+   const dashboardStock = document.getElementById("dashboardStock");
+
+if (dashboardStock) {
+    dashboardStock.textContent = totalStock;
+} 
+});
+
+
+// Product बेचने पर Stock कम करना
+const productSaleForm = document.getElementById("productSaleForm");
+
+productSaleForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const productId = document.getElementById("sellProductId").value;
+    const quantity = Number(document.getElementById("sellProductQuantity").value);
+    const message = document.getElementById("productSaleMessage");
+
+    if (!productId || quantity <= 0) {
+        message.style.color = "red";
+        message.innerText = "कृपया Product और सही Quantity चुनें।";
+        return;
+    }
+
+    message.style.color = "#1769d2";
+    message.innerText = "Product Sale हो रही है...";
+
+    const selectedProductRef = productRef.child(productId);
+
+    selectedProductRef.transaction(function(product) {
+
+        if (product === null) {
+            return;
+        }
+
+        const currentStock = Number(product.quantity || 0);
+
+        if (quantity > currentStock) {
+            return;
+        }
+
+        product.quantity = currentStock - quantity;
+        return product;
+
+    }).then(function(result) {
+
+        if (!result.committed) {
+            throw new Error("Product उपलब्ध नहीं है या Stock कम है।");
+        }
+
+        const product = result.snapshot.val();
+
+        return productSalesRef.push({
+            productId: productId,
+            productName: product.name,
+            quantity: quantity,
+            sellingPrice: Number(product.selling || 0),
+            totalAmount: Number(product.selling || 0) * quantity,
+            date: new Date().toISOString().slice(0, 10),
+            createdAt: Date.now()
+        });
+
+    }).then(function() {
+
+        message.style.color = "green";
+        message.innerText = "Product Successfully Sold! Stock कम हो गया।";
+        productSaleForm.reset();
+
+    }).catch(function(error) {
+
+        message.style.color = "red";
+        message.innerText = "Sale Error: " + error.message;
+
+    });
+});
+
+// =====================================
+// AASRA MOBILE V2 - CUSTOMER KHATA
+// =====================================
+
+const khataForm = document.getElementById("khataForm");
+const khataPaymentForm = document.getElementById("khataPaymentForm");
+
+const khataRef = database.ref("customerKhata");
+const khataSalesRef = database.ref("mobileSales");
+const khataRepairsRef = database.ref("mobileRepairs");
+
+// तीनों सिस्टम का डेटा
+let khataSalesData = {};
+let khataRepairsData = {};
+let khataLoansData = {};
+
+// नया उधार Save करना
+khataForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const customer = document.getElementById("khataCustomer").value.trim();
+    const phone = document.getElementById("khataPhone").value.trim();
+    const village = document.getElementById("khataVillage").value.trim();
+    const amount = Number(document.getElementById("khataAmount").value);
+    const date = document.getElementById("khataDate").value;
+    const details = document.getElementById("khataDetails").value.trim();
+    const message = document.getElementById("khataMessage");
+
+    if (amount <= 0) {
+        message.style.color = "red";
+        message.innerText = "कृपया सही उधार राशि डालें।";
+        return;
+    }
+
+    const loanData = {
+        customer: customer,
+        phone: phone,
+        village: village,
+        amount: amount,
+        paid: 0,
+        pending: amount,
+        date: date,
+        details: details,
+        createdAt: Date.now()
+    };
+
+    message.style.color = "#1769d2";
+    message.innerText = "Saving Khata...";
+
+    khataRef.push(loanData)
+    .then(function() {
+        message.style.color = "green";
+        message.innerText = "Khata Successfully Saved!";
+        khataForm.reset();
+    })
+    .catch(function(error) {
+        message.style.color = "red";
+        message.innerText = "Save Error: " + error.message;
+    });
+});
+
+
+// सभी रिकॉर्ड दिखाना और कुल बकाया निकालना
+function renderCustomerKhata() {
+
+    const recordsDiv = document.getElementById("khataRecords");
+    const countText = document.getElementById("khataTotalCount");
+    const totalPendingText = document.getElementById("khataTotalPending");
+    const customerSelect = document.getElementById("khataPaymentCustomer");
+
+    recordsDiv.innerHTML = "";
+    customerSelect.innerHTML = '<option value="">ग्राहक चुनें</option>';
+
+    let totalPending = 0;
+    let totalCount = 0;
+
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+
+    const headings = [
+        "Source", "Customer", "Mobile",
+        "Village", "Details", "Total", "Paid", "Pending"
+    ];
+
+    const headerRow = document.createElement("tr");
+
+    headings.forEach(function(heading) {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        th.style.padding = "10px";
+        th.style.background = "#102b55";
+        th.style.color = "white";
+        headerRow.appendChild(th);
+    });
+
+    table.appendChild(headerRow);
+
+    function addRecord(source, id, record, total, paid, pending, details) {
+
+        total = Number(total || 0);
+        paid = Number(paid || 0);
+        pending = Number(pending || 0);
+
+        totalCount++;
+        totalPending += pending;
+
+        const row = document.createElement("tr");
+
+        [
+            source,
+            record.customer,
+            record.phone,
+            record.village,
+            details,
+            "₹" + total,
+            "₹" + paid,
+            "₹" + pending
+        ].forEach(function(value) {
+            const td = document.createElement("td");
+            td.textContent = value || "-";
+            td.style.padding = "10px";
+            td.style.borderBottom = "1px solid #ddd";
+            row.appendChild(td);
+        });
+
+        table.appendChild(row);
+
+        if (pending > 0) {
+            const option = document.createElement("option");
+            option.value = source + ":" + id;
+            option.textContent =
+                record.customer + " - " + source +
+                " (बाकी ₹" + pending + ")";
+            customerSelect.appendChild(option);
+        }
+    }
+
+    // Mobile Sales का बकाया
+    Object.keys(khataSalesData).forEach(function(id) {
+        const sale = khataSalesData[id];
+
+        addRecord(
+            "Mobile Sale",
+            id,
+            sale,
+            sale.price,
+            sale.paid,
+            sale.pending,
+            sale.model
+        );
+    });
+
+    // Repairing का बकाया
+    Object.keys(khataRepairsData).forEach(function(id) {
+        const repair = khataRepairsData[id];
+
+        addRecord(
+            "Repairing",
+            id,
+            repair,
+            repair.charges,
+            repair.paid,
+            repair.pending,
+            repair.model
+        );
+    });
+
+    // अलग से दिया गया उधार
+    Object.keys(khataLoansData).forEach(function(id) {
+        const loan = khataLoansData[id];
+
+        addRecord(
+            "Other Udhar",
+            id,
+            loan,
+            loan.amount,
+            loan.paid,
+            loan.pending,
+            loan.details
+        );
+    });
+
+    if (totalCount === 0) {
+        recordsDiv.textContent = "अभी कोई Khata रिकॉर्ड नहीं है।";
+    } else {
+        recordsDiv.appendChild(table);
+    }
+
+    countText.textContent = "Total Records: " + totalCount;
+    totalPendingText.textContent = "₹" + totalPending;
+}
+
+// =====================================
+// CUSTOMER WISE TOTAL KHATA
+// =====================================
+let showAllCustomers = false;
+function renderCustomerWiseKhata() {
+
+    const container = document.getElementById("customerWiseKhata");
+    const search = document.getElementById("customerKhataSearch");
+
+    if (!container || !search) return;
+
+    const customers = {};
+
+    function addCustomerRecord(record, source, total, paid, pending) {
+
+        const phone = String(record.phone || "").trim();
+        const name = String(record.customer || "").trim();
+
+        const key = phone || name.toLowerCase();
+
+        if (!key) return;
+
+        if (!customers[key]) {
+            customers[key] = {
+                name: name || "Unknown",
+                phone: phone || "-",
+                sales: 0,
+                repairs: 0,
+                udhar: 0,
+                total: 0,
+                paid: 0,
+                pending: 0
+            };
+        }
+
+        const customer = customers[key];
+
+        customer.total += Number(total || 0);
+        customer.paid += Number(paid || 0);
+        customer.pending += Number(pending || 0);
+
+        if (source === "sales") {
+            customer.sales += Number(pending || 0);
+        } else if (source === "repairs") {
+            customer.repairs += Number(pending || 0);
+        } else {
+            customer.udhar += Number(pending || 0);
+        }
+    }
+
+    Object.values(khataSalesData).forEach(function(record) {
+        addCustomerRecord(
+            record, "sales",
+            record.price, record.paid, record.pending
+        );
+    });
+
+    Object.values(khataRepairsData).forEach(function(record) {
+        addCustomerRecord(
+            record, "repairs",
+            record.charges, record.paid, record.pending
+        );
+    });
+
+    Object.values(khataLoansData).forEach(function(record) {
+        addCustomerRecord(
+            record, "udhar",
+            record.amount, record.paid, record.pending
+        );
+    });
+
+    const searchText = search.value.trim().toLowerCase();
+
+    container.innerHTML = "";
+
+    let count = 0;
+
+    Object.values(customers).forEach(function(customer) {
+
+        const searchable =
+            customer.name.toLowerCase() + " " +
+            customer.phone.toLowerCase();
+
+        if (!searchable.includes(searchText)) return;
+
+        count++;
+if (!showAllCustomers && count > 1) return;
+        const card = document.createElement("div");
+        card.className = "welcome-card";
+        card.style.marginTop = "12px";
+
+        const heading = document.createElement("h3");
+        heading.textContent = customer.name;
+        card.appendChild(heading);
+
+        const details = [
+            "Mobile: " + customer.phone,
+            "Mobile Sales बाकी: ₹" + customer.sales,
+            "Repairing बाकी: ₹" + customer.repairs,
+            "Other Udhar बाकी: ₹" + customer.udhar,
+            "Total: ₹" + customer.total,
+            "Paid: ₹" + customer.paid,
+            "कुल बकाया: ₹" + customer.pending
+        ];
+
+        details.forEach(function(item) {
+            const p = document.createElement("p");
+            p.textContent = item;
+            card.appendChild(p);
+        });
+// WhatsApp Payment Reminder Button
+const whatsappBtn = document.createElement("button");
+
+whatsappBtn.textContent = "📲 WhatsApp Payment Reminder";
+whatsappBtn.className = "login-btn";
+whatsappBtn.style.marginTop = "10px";
+
+whatsappBtn.addEventListener("click", function() {
+
+    let phone = customer.phone.replace(/\D/g, "");
+
+    if (phone.length === 10) {
+        phone = "91" + phone;
+    }
+
+    if (phone.length !== 12 || !phone.startsWith("91")) {
+        alert("इस ग्राहक का सही मोबाइल नंबर उपलब्ध नहीं है।");
+        return;
+    }
+
+    const message =
+        "नमस्ते " + customer.name +
+        " जी, AASRA MOBILE KATTHIWADA की तरफ से सूचना है कि आपका कुल बकाया ₹" +
+        customer.pending +
+        " है। कृपया अपना बकाया जमा करवाएँ। धन्यवाद!";
+
+    const whatsappURL =
+        "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+});
+
+card.appendChild(whatsappBtn);
+        container.appendChild(card);
+    });
+
+    if (count === 0) {
+        container.textContent = "कोई ग्राहक नहीं मिला।";
+    }
+ if (count > 1 || showAllCustomers) {
+
+    const moreBtn = document.createElement("button");
+
+    moreBtn.textContent = showAllCustomers
+        ? "Show Less"
+        : "More Customers";
+
+    moreBtn.className = "login-btn";
+    moreBtn.style.marginTop = "15px";
+
+    moreBtn.addEventListener("click", function() {
+        showAllCustomers = !showAllCustomers;
+        renderCustomerWiseKhata();
+    });
+
+    container.appendChild(moreBtn);
+}   
+}
+
+document.getElementById("customerKhataSearch")
+.addEventListener("input", renderCustomerWiseKhata);
+
+// Firebase से डेटा पढ़ना
+khataSalesRef.on("value", function(snapshot) {
+    khataSalesData = snapshot.val() || {};
+    renderCustomerKhata();
+    renderCustomerWiseKhata();
+});
+
+khataRepairsRef.on("value", function(snapshot) {
+    khataRepairsData = snapshot.val() || {};
+    renderCustomerKhata();
+    renderCustomerWiseKhata();
+});
+
+khataRef.on("value", function(snapshot) {
+    khataLoansData = snapshot.val() || {};
+    renderCustomerKhata();
+    renderCustomerWiseKhata();
+});
+
+// =====================================
+// CUSTOMER PAYMENT HISTORY SYSTEM
+// =====================================
+const paymentHistoryRef = database.ref("customerPayments");
+// =====================================
+// DISPLAY CUSTOMER PAYMENT HISTORY
+// =====================================
+
+const paymentHistorySearch =
+    document.getElementById("paymentHistorySearch");
+
+const customerPaymentHistory =
+    document.getElementById("customerPaymentHistory");
+
+let allPaymentHistory = {};
+
+function renderPaymentHistory() {
+
+    if (!customerPaymentHistory) return;
+
+    const searchText =
+        paymentHistorySearch.value.trim().toLowerCase();
+
+    customerPaymentHistory.innerHTML = "";
+
+    const payments = Object.entries(allPaymentHistory)
+        .sort(function(a, b) {
+            return Number(b[1].createdAt || 0) -
+                   Number(a[1].createdAt || 0);
+        });
+
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+
+    const headings = [
+        "Customer",
+        "Mobile",
+        "Amount",
+        "Source",
+        "Date"
+    ];
+
+    const headerRow = document.createElement("tr");
+
+    headings.forEach(function(heading) {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        th.style.padding = "10px";
+        th.style.background = "#102b55";
+        th.style.color = "white";
+        headerRow.appendChild(th);
+    });
+
+    table.appendChild(headerRow);
+
+    let count = 0;
+
+    payments.forEach(function(item) {
+
+        const payment = item[1];
+
+        const searchable =
+            String(payment.customer || "").toLowerCase() +
+            " " +
+            String(payment.phone || "").toLowerCase();
+
+        if (!searchable.includes(searchText)) return;
+
+        count++;
+
+        const row = document.createElement("tr");
+
+        [
+            payment.customer,
+            payment.phone,
+            "₹" + Number(payment.amount || 0),
+            payment.source,
+            payment.date
+        ].forEach(function(value) {
+
+            const td = document.createElement("td");
+            td.textContent = value || "-";
+            td.style.padding = "10px";
+            td.style.borderBottom = "1px solid #ddd";
+            row.appendChild(td);
+
+        });
+
+        table.appendChild(row);
+    });
+
+    if (count === 0) {
+        customerPaymentHistory.textContent =
+            "अभी कोई Payment History नहीं मिली।";
+    } else {
+        customerPaymentHistory.appendChild(table);
+    }
+}
+
+// Firebase से Payment History पढ़ना
+paymentHistoryRef.on("value", function(snapshot) {
+
+    allPaymentHistory = snapshot.val() || {};
+
+    renderPaymentHistory();
+
+});
+
+// नाम या मोबाइल से Search
+paymentHistorySearch.addEventListener("input", function() {
+    renderPaymentHistory();
+});
+
+// ग्राहक से Payment जमा करना
+khataPaymentForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const selectedValue =
+        document.getElementById("khataPaymentCustomer").value;
+
+    const amount =
+        Number(document.getElementById("khataPaymentAmount").value);
+
+    const message =
+        document.getElementById("khataPaymentMessage");
+
+    if (!selectedValue || amount <= 0) {
+        message.style.color = "red";
+        message.innerText = "कृपया ग्राहक और सही राशि डालें।";
+        return;
+    }
+
+    const separator = selectedValue.indexOf(":");
+    const source = selectedValue.substring(0, separator);
+    const recordId = selectedValue.substring(separator + 1);
+
+    let selectedRef;
+
+    if (source === "Mobile Sale") {
+        selectedRef = khataSalesRef.child(recordId);
+    } else if (source === "Repairing") {
+        selectedRef = khataRepairsRef.child(recordId);
+    } else if (source === "Other Udhar") {
+        selectedRef = khataRef.child(recordId);
+    } else {
+        message.style.color = "red";
+        message.innerText = "गलत रिकॉर्ड चुना गया।";
+        return;
+    }
+
+    message.style.color = "#1769d2";
+    message.innerText = "Payment जमा हो रही है...";
+
+    selectedRef.transaction(function(record) {
+
+        if (record === null) return;
+
+        let total;
+
+        if (source === "Mobile Sale") {
+            total = Number(record.price || 0);
+        } else if (source === "Repairing") {
+            total = Number(record.charges || 0);
+        } else {
+            total = Number(record.amount || 0);
+        }
+
+        const oldPaid = Number(record.paid || 0);
+        const oldPending = total - oldPaid;
+
+        if (amount > oldPending) return;
+
+        record.paid = oldPaid + amount;
+        record.pending = total - record.paid;
+
+        return record;
+
+    }).then(function(result) {
+
+        if (!result.committed) {
+            throw new Error("जमा राशि बाकी पैसों से ज्यादा है या रिकॉर्ड नहीं मिला।");
+        }
+
+        const updatedRecord = result.snapshot.val();
+
+        const paymentData = {
+            customer: updatedRecord.customer || "",
+            phone: updatedRecord.phone || "",
+            amount: amount,
+            source: source,
+            recordId: recordId,
+            date: new Date().toISOString().slice(0, 10),
+            createdAt: Date.now()
+        };
+
+        return paymentHistoryRef.push(paymentData);
+
+    }).then(function() {
+
+        message.style.color = "green";
+        message.innerText = "Payment Successfully जमा हो गई!";
+        khataPaymentForm.reset();
+
+    }).catch(function(error) {
+
+        message.style.color = "red";
+        message.innerText = "Payment Error: " + error.message;
+
+    });
+});
+
+// =====================================
+// AASRA MOBILE V2 - EXPENSE MANAGEMENT
+// =====================================
+
+const expenseRef = database.ref("shopExpenses");
+
+const expenseForm = document.getElementById("expenseForm");
+
+const expenseRecords = document.getElementById("expenseRecords");
+
+const totalExpensesText = document.getElementById("totalExpenses");
+
+const expenseMessage = document.getElementById("expenseMessage");
+
+// नया खर्च Save करना
+expenseForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("expenseName").value.trim();
+
+    const amount = Number(document.getElementById("expenseAmount").value);
+
+    const date = document.getElementById("expenseDate").value;
+
+    const details = document.getElementById("expenseDetails").value.trim();
+
+    if (!name || amount <= 0 || !date) {
+        expenseMessage.style.color = "red";
+        expenseMessage.innerText = "कृपया सही जानकारी भरें।";
+        return;
+    }
+
+    expenseMessage.style.color = "#1769d2";
+    expenseMessage.innerText = "खर्च Save हो रहा है...";
+
+    expenseRef.push({
+        name: name,
+        amount: amount,
+        date: date,
+        details: details,
+        createdAt: Date.now()
+    })
+    .then(function() {
+
+        expenseMessage.style.color = "green";
+        expenseMessage.innerText = "खर्च Successfully Save हो गया!";
+
+        expenseForm.reset();
+
+    })
+    .catch(function(error) {
+
+        expenseMessage.style.color = "red";
+        expenseMessage.innerText = "Error: " + error.message;
+
+    });
+
+});
+
+
+// सभी खर्च दिखाना
+expenseRef.on("value", function(snapshot) {
+
+    const expenses = snapshot.val() || {};
+
+    expenseRecords.innerHTML = "";
+
+    let total = 0;
+let todayExpenseTotal = 0;
+
+const now = new Date();
+const today = now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+
+    const headings = ["खर्च का नाम", "राशि", "तारीख", "जानकारी"];
+
+    const headerRow = document.createElement("tr");
+
+    headings.forEach(function(heading) {
+
+        const th = document.createElement("th");
+        th.textContent = heading;
+        th.style.padding = "10px";
+        th.style.background = "#102b55";
+        th.style.color = "white";
+
+        headerRow.appendChild(th);
+
+    });
+
+    table.appendChild(headerRow);
+
+    Object.values(expenses).forEach(function(expense) {
+
+        total += Number(expense.amount || 0);
+if (expense.date === today) {
+    todayExpenseTotal += Number(expense.amount || 0);
+}
+        const row = document.createElement("tr");
+
+        [
+            expense.name,
+            "₹" + Number(expense.amount || 0),
+            expense.date,
+            expense.details
+        ].forEach(function(value) {
+
+            const td = document.createElement("td");
+            td.textContent = value || "-";
+            td.style.padding = "10px";
+            td.style.borderBottom = "1px solid #ddd";
+
+            row.appendChild(td);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+    if (Object.keys(expenses).length === 0) {
+
+        expenseRecords.textContent = "अभी कोई खर्च नहीं है।";
+
+    } else {
+
+        expenseRecords.appendChild(table);
+
+    }
+
+    totalExpensesText.textContent = "₹" + total;
+const dashboardExpenses = document.getElementById("dashboardExpenses");
+document.getElementById("todayExpenses").textContent =
+    "₹" + todayExpenseTotal;
+if (dashboardExpenses) {
+    dashboardExpenses.textContent = "₹" + total;
+}
+});
+
+</script>
+</body>
+</html>
